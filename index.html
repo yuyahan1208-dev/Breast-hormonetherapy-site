@@ -120,15 +120,8 @@
 
   <!-- ==================== 1. 頂部固定導覽列 ==================== -->
   <header id="sticky-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sakura-200/80 shadow-sm">
-    <!-- 頂部主題列 -->
-    <div class="bg-gradient-to-r from-sakura-100 via-sakura-50 to-sakura-100 border-b border-sakura-200/70 py-1.5 px-4 text-center">
-      <p class="max-w-2xl mx-auto text-rosebrand-600 font-bold tracking-wide flex items-center justify-center gap-1.5" style="font-size: 13px;">
-        <span aria-hidden="true">💗</span>
-        <span>聯新國際醫院與你抗癌心聯新</span>
-      </p>
-    </div>
-    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
+    <div class="max-w-2xl mx-auto px-3.5 sm:px-4 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
         <span class="flex-shrink-0 w-7 h-7 rounded-full bg-sakura-100 flex items-center justify-center text-rosebrand-500">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 13c-2.5-3.2-4-5.2-4-7.2a4 4 0 0 1 8 0c0 2-1.5 4-4 7.2Z"/>
@@ -136,14 +129,18 @@
             <path d="M14.5 10.5 18 20"/>
           </svg>
         </span>
-        <span class="font-bold text-rosebrand-600 truncate" style="font-size: 14px;">乳癌抗賀爾蒙治療 照護指南</span>
+        <div class="min-w-0 leading-tight">
+          <span class="block font-semibold text-rosebrand-500 truncate" style="font-size: 11px;">聯新國際醫院與你抗癌心聯新</span>
+          <span class="block font-bold text-rosebrand-600 truncate" style="font-size: 13.5px;">乳癌抗賀爾蒙治療 照護指南</span>
+        </div>
       </div>
 
-      <div class="flex items-center gap-1 bg-sakura-50 p-1 rounded-full border border-sakura-200/80 flex-shrink-0" role="group" aria-label="字體大小切換">
+      <!-- 三段式字體縮放 -->
+      <div class="flex items-center gap-0.5 sm:gap-1 bg-sakura-50 p-0.5 sm:p-1 rounded-full border border-sakura-200/80 flex-shrink-0" role="group" aria-label="字體大小切換">
         <span class="text-rosebrand-500 pl-2 pr-1 font-medium hidden sm:inline" style="font-size: 12px;">字體</span>
-        <button type="button" data-font-size="normal" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 13px;">標準</button>
-        <button type="button" data-font-size="large" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">加大</button>
-        <button type="button" data-font-size="xlarge" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">特大</button>
+        <button type="button" data-font-size="normal" class="font-btn px-2 sm:px-2.5 py-1 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 12px;">標準</button>
+        <button type="button" data-font-size="large" class="font-btn px-2 sm:px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 12px;">加大</button>
+        <button type="button" data-font-size="xlarge" class="font-btn px-2 sm:px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 12px;">特大</button>
       </div>
     </div>
 
@@ -162,12 +159,9 @@
   <div id="top" class="relative overflow-hidden bg-gradient-to-b from-[#FFE6EE] via-[#FFF0F4] to-[#FFF5F7] pt-6 pb-7 px-4">
     <div class="max-w-2xl mx-auto">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-7 shadow-soft border border-sakura-200/80 text-center space-y-4">
-        <div class="flex flex-col items-center gap-1.5">
-          <div class="inline-flex items-center gap-1.5 bg-gradient-to-r from-sakura-100 via-sakura-50 to-sakura-100 px-4 py-1.5 rounded-full border border-sakura-300/80 shadow-sm">
-            <span class="text-sm" aria-hidden="true">💗</span>
-            <span class="text-sm sm:text-base font-bold text-rosebrand-600 tracking-wide">聯新國際醫院與你抗癌心聯新</span>
-          </div>
-          <span class="text-xs sm:text-sm font-medium text-ink-500 tracking-wide">聯新國際醫院 乳癌個案管理團隊</span>
+        <div class="inline-flex items-center gap-2 bg-sakura-50 px-4 py-1.5 rounded-full border border-sakura-200">
+          <span class="w-2 h-2 rounded-full bg-rosebrand-500"></span>
+          <span class="text-xs sm:text-sm font-semibold text-rosebrand-600 tracking-wide">聯新國際醫院 乳癌個案管理團隊</span>
         </div>
 
         <div class="mx-auto w-20 h-20 rounded-3xl bg-sakura-50 shadow-sm border border-sakura-200/70 flex items-center justify-center">

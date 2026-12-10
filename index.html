@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>乳癌抗賀爾蒙治療 居家照護指南｜聯新國際醫院 癌症中心</title>
 
-  <!-- 載入 Google Fonts: Noto Sans TC（清晰圓潤繁體中文） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -58,18 +56,13 @@
   </script>
 
   <style>
-    /* 基礎字體縮放控制（透過切換 html class 即時調整全站 rem 比例） */
     html {
       font-size: 16px;
       background-color: #FFF5F7;
       -webkit-tap-highlight-color: transparent;
     }
-    html.font-large {
-      font-size: 18.5px;
-    }
-    html.font-xlarge {
-      font-size: 21px;
-    }
+    html.font-large { font-size: 18.5px; }
+    html.font-xlarge { font-size: 21px; }
 
     body {
       font-family: 'Noto Sans TC', sans-serif;
@@ -78,36 +71,19 @@
       line-height: 1.75;
     }
 
-    /* 隱藏橫向導覽列捲軸，保留流暢觸控滑動 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 點擊頂部導覽後，目標區塊的柔和外框閃爍強調動畫 */
     @keyframes highlightPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(216, 92, 122, 0.48);
-        background-color: rgba(255, 232, 238, 0.6);
-      }
-      50% {
-        box-shadow: 0 0 0 10px rgba(216, 92, 122, 0.18);
-        background-color: rgba(255, 232, 238, 0.35);
-      }
-      100% {
-        box-shadow: 0 0 0 16px rgba(216, 92, 122, 0);
-        background-color: transparent;
-      }
+      0% { box-shadow: 0 0 0 0 rgba(216, 92, 122, 0.48); background-color: rgba(255, 232, 238, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(216, 92, 122, 0.18); background-color: rgba(255, 232, 238, 0.35); }
+      100% { box-shadow: 0 0 0 16px rgba(216, 92, 122, 0); background-color: transparent; }
     }
     .section-highlight-pulse {
       animation: highlightPulse 1.15s ease-out;
       border-radius: 1.5rem;
     }
 
-    /* 手風琴平滑展開過渡動畫 */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -116,14 +92,9 @@
     .accordion-item.is-open .accordion-content {
       grid-template-rows: 1fr;
     }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-item.is-open .accordion-chevron {
-      transform: rotate(180deg);
-    }
+    .accordion-inner { overflow: hidden; }
+    .accordion-item.is-open .accordion-chevron { transform: rotate(180deg); }
 
-    /* 置中彈出視窗（Modal）柔順進出場動畫 */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -145,15 +116,12 @@
   </style>
 </head>
 
-<!-- 頁面最底部預留 144px 以上留白（pb-36），避免內容被固定底部列遮擋 -->
 <body class="antialiased selection:bg-sakura-200 selection:text-rosebrand-700 pb-36">
 
-  <!-- ==================== 1. 頂部固定導覽列（Sticky Header） ==================== -->
+  <!-- ==================== 1. 頂部固定導覽列 ==================== -->
   <header id="sticky-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sakura-200/80 shadow-sm">
-    <!-- 上排：標題與三段式字體即時縮放 -->
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <!-- 粉紅絲帶小圖示 -->
         <span class="flex-shrink-0 w-7 h-7 rounded-full bg-sakura-100 flex items-center justify-center text-rosebrand-500">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 13c-2.5-3.2-4-5.2-4-7.2a4 4 0 0 1 8 0c0 2-1.5 4-4 7.2Z"/>
@@ -164,54 +132,34 @@
         <span class="font-bold text-rosebrand-600 truncate" style="font-size: 14px;">乳癌抗賀爾蒙治療 照護指南</span>
       </div>
 
-      <!-- 三段式字體縮放按鈕（固定 px 避免切換時工具列版面跳動） -->
       <div class="flex items-center gap-1 bg-sakura-50 p-1 rounded-full border border-sakura-200/80 flex-shrink-0" role="group" aria-label="字體大小切換">
         <span class="text-rosebrand-500 pl-2 pr-1 font-medium hidden sm:inline" style="font-size: 12px;">字體</span>
-        <button type="button" data-font-size="normal" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 13px;">
-          標準
-        </button>
-        <button type="button" data-font-size="large" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">
-          加大
-        </button>
-        <button type="button" data-font-size="xlarge" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">
-          特大
-        </button>
+        <button type="button" data-font-size="normal" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 13px;">標準</button>
+        <button type="button" data-font-size="large" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">加大</button>
+        <button type="button" data-font-size="xlarge" class="font-btn px-2.5 py-1 rounded-full font-semibold transition-all text-rosebrand-700 hover:bg-sakura-100 cursor-pointer" style="font-size: 13px;">特大</button>
       </div>
     </div>
 
-    <!-- 下排：橫向可滑動 5 大章節快速導覽按鈕 -->
     <nav aria-label="快速章節導覽" class="max-w-2xl mx-auto px-4 pb-2.5">
       <div id="chapter-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button type="button" data-target="safety" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 14px;">
-          💊 用藥安全
-        </button>
-        <button type="button" data-target="drugs" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">
-          📋 三大類藥物
-        </button>
-        <button type="button" data-target="relief" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">
-          🌿 不適緩解
-        </button>
-        <button type="button" data-target="lifestyle" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">
-          🥗 飲食與生活
-        </button>
-        <button type="button" data-target="tracking" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">
-          🩺 定期追蹤 &amp; 警訊
-        </button>
+        <button type="button" data-target="safety" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-rosebrand-500 text-white shadow-sm cursor-pointer" style="font-size: 14px;">💊 用藥安全</button>
+        <button type="button" data-target="drugs" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">📋 三大類藥物</button>
+        <button type="button" data-target="relief" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">🌿 不適緩解</button>
+        <button type="button" data-target="lifestyle" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">🥗 飲食與生活</button>
+        <button type="button" data-target="tracking" class="nav-pill flex-shrink-0 px-3.5 py-1.5 rounded-full font-semibold transition-all bg-sakura-100 text-rosebrand-700 hover:bg-sakura-200 cursor-pointer" style="font-size: 14px;">🩺 定期追蹤 &amp; 警訊</button>
       </div>
     </nav>
   </header>
 
-  <!-- ==================== 2. 溫馨前言卡片（Hero Banner） ==================== -->
+  <!-- ==================== 2. 溫馨前言卡片 ==================== -->
   <div id="top" class="relative overflow-hidden bg-gradient-to-b from-[#FFE6EE] via-[#FFF0F4] to-[#FFF5F7] pt-6 pb-7 px-4">
     <div class="max-w-2xl mx-auto">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-7 shadow-soft border border-sakura-200/80 text-center space-y-4">
-        <!-- 醫院團隊標示 -->
         <div class="inline-flex items-center gap-2 bg-sakura-50 px-4 py-1.5 rounded-full border border-sakura-200">
           <span class="w-2 h-2 rounded-full bg-rosebrand-500"></span>
           <span class="text-xs sm:text-sm font-semibold text-rosebrand-600 tracking-wide">聯新國際醫院 乳癌個案管理團隊</span>
         </div>
 
-        <!-- 粉紅絲帶與防護罩主視覺 SVG -->
         <div class="mx-auto w-20 h-20 rounded-3xl bg-sakura-50 shadow-sm border border-sakura-200/70 flex items-center justify-center">
           <svg class="w-14 h-14" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="粉紅絲帶與防護罩圖示">
             <path d="M40 8L66 18V37C66 53.5 55.1 66.8 40 72C24.9 66.8 14 53.5 14 37V18L40 8Z" fill="#FFFFFF" stroke="#E57491" stroke-width="3" stroke-linejoin="round"/>
@@ -238,76 +186,59 @@
   <!-- ==================== 主內容區塊 ==================== -->
   <main class="max-w-2xl mx-auto px-4 space-y-9 mt-2">
 
-    <!-- ==================== 3. 區塊一：用藥安全最重要 (#safety) ==================== -->
+    <!-- 區塊一：用藥安全最重要 -->
     <section id="safety" class="space-y-4 p-1 -m-1 transition-all">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-sakura-100 text-rosebrand-500 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">
-          💊
-        </span>
+        <span class="w-11 h-11 rounded-2xl bg-sakura-100 text-rosebrand-500 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">💊</span>
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-500">SECTION 01</span>
           <h2 class="text-xl font-bold text-ink-800">用藥安全最重要</h2>
         </div>
       </div>
 
-      <!-- 4 大重點條列卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- 卡片 1 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-sakura-100 text-rosebrand-600 flex items-center justify-center font-bold">1</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sakura-100 text-rosebrand-700">核心原則</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">切勿擅自停藥</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            有不適請與醫師或個管師討論換藥或舒緩方式，<strong class="text-rosebrand-600">切忌自行停藥</strong>，以免影響抗癌保護力。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">有不適請與醫師或個管師討論換藥或舒緩方式，<strong class="text-rosebrand-600">切忌自行停藥</strong>，以免影響抗癌保護力。</p>
         </article>
 
-        <!-- 卡片 2 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">2</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">保健禁忌</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">嚴禁補充荷爾蒙補品</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            避免雌激素藥物、<strong class="text-amber-800">蜂王乳、胎盤素、高劑量大豆異黃酮萃取錠、當歸、月見草油</strong>等高濃度補品。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">避免雌激素藥物、<strong class="text-amber-800">蜂王乳、胎盤素、高劑量大豆異黃酮萃取錠、當歸、月見草油</strong>等高濃度補品。</p>
         </article>
 
-        <!-- 卡片 3 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-bold">3</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">交互作用</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">看診主動告知</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            至其他科別看診、吃中藥或保健品前，務必主動告知醫師目前正在服用抗賀爾蒙藥物。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">至其他科別看診、吃中藥或保健品前，務必主動告知醫師目前正在服用抗賀爾蒙藥物。</p>
         </article>
 
-        <!-- 卡片 4 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center font-bold">4</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">停經前提醒</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">避孕與哺乳（停經前）</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            服用泰莫西芬期間及停藥後 <strong class="text-purple-700">2 個月內不可懷孕與哺乳</strong>，請採非荷爾蒙避孕（如保險套）。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">服用泰莫西芬期間及停藥後 <strong class="text-purple-700">2 個月內不可懷孕與哺乳</strong>，請採非荷爾蒙避孕（如保險套）。</p>
         </article>
       </div>
     </section>
 
-    <!-- ==================== 4. 區塊二：三大類賀爾蒙藥物 (#drugs，點擊彈出 Modal) ==================== -->
+    <!-- 區塊二：三大類賀爾蒙藥物 -->
     <section id="drugs" class="space-y-3.5 p-1 -m-1 transition-all">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rosebrand-500 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">
-          📦
-        </span>
+        <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rosebrand-500 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">📦</span>
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-500">SECTION 02</span>
           <h2 class="text-xl font-bold text-ink-800">三大類賀爾蒙藥物</h2>
@@ -315,81 +246,62 @@
       </div>
 
       <p class="text-sm text-ink-500 flex items-center gap-1.5 px-1">
-        <span>👆</span>
-        <span>點擊下方藥物卡片，即可彈出視窗查看副作用與照護建議</span>
+        <span>👆</span><span>點擊下方藥物卡片，即可彈出視窗查看副作用與照護建議</span>
       </p>
 
-      <!-- 3 張精簡可點擊卡片 -->
       <div class="space-y-3">
-        <!-- 卡片 1：抗雌激素劑 (SERM) -->
         <button type="button" data-drug="serm" aria-haspopup="dialog"
           class="drug-card-btn w-full text-left bg-white hover:bg-sakura-50 active:scale-[0.99] rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/80 transition-all flex items-center justify-between gap-3 group cursor-pointer">
           <div class="flex items-start gap-3.5 min-w-0">
             <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-sakura-100 text-rosebrand-600 flex items-center justify-center text-lg mt-0.5">💊</span>
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">
-                  抗雌激素劑 (SERM)
-                </h3>
+                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">抗雌激素劑 (SERM)</h3>
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">停經前／後皆可能使用</span>
               </div>
               <p class="text-sm text-ink-700 leading-snug">泰莫西芬 (Tamoxifen)</p>
             </div>
           </div>
-          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">
-            查看詳情 ›
-          </span>
+          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">查看詳情 ›</span>
         </button>
 
-        <!-- 卡片 2：芳香環酶抑制劑 (AI) -->
         <button type="button" data-drug="ai" aria-haspopup="dialog"
           class="drug-card-btn w-full text-left bg-white hover:bg-sakura-50 active:scale-[0.99] rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/80 transition-all flex items-center justify-between gap-3 group cursor-pointer">
           <div class="flex items-start gap-3.5 min-w-0">
             <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mt-0.5">🛡️</span>
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">
-                  芳香環酶抑制劑 (AI)
-                </h3>
+                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">芳香環酶抑制劑 (AI)</h3>
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">停經後使用</span>
               </div>
               <p class="text-sm text-ink-700 leading-snug">安美達、復乳納、諾曼癌素</p>
             </div>
           </div>
-          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">
-            查看詳情 ›
-          </span>
+          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">查看詳情 ›</span>
         </button>
 
-        <!-- 卡片 3：停經針 (GnRH 類似物) -->
         <button type="button" data-drug="gnrh" aria-haspopup="dialog"
           class="drug-card-btn w-full text-left bg-white hover:bg-sakura-50 active:scale-[0.99] rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/80 transition-all flex items-center justify-between gap-3 group cursor-pointer">
           <div class="flex items-start gap-3.5 min-w-0">
             <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mt-0.5">💉</span>
             <div class="min-w-0 space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">
-                  停經針 (GnRH 類似物)
-                </h3>
+                <h3 class="text-base sm:text-lg font-bold text-ink-800 group-hover:text-rosebrand-600 transition-colors">停經針 (GnRH 類似物)</h3>
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">停經前搭配使用</span>
               </div>
               <p class="text-sm text-ink-700 leading-snug">諾雷德、柳菩林</p>
             </div>
           </div>
-          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">
-            查看詳情 ›
-          </span>
+          <span class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-sakura-100 group-hover:bg-rosebrand-500 text-rosebrand-600 group-hover:text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">查看詳情 ›</span>
         </button>
       </div>
     </section>
 
-    <!-- ==================== 5. 區塊三：常見不適這樣緩解 (#relief，精簡手風琴) ==================== -->
+    <!-- 區塊三：常見不適這樣緩解 -->
     <section id="relief" class="space-y-3.5 p-1 -m-1 transition-all">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">
-            🌿
-          </span>
+          <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">🌿</span>
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-500">SECTION 03</span>
             <h2 class="text-xl font-bold text-ink-800">常見不適這樣緩解</h2>
@@ -398,18 +310,14 @@
         <span class="text-xs text-ink-500 flex-shrink-0">點擊標題展開</span>
       </div>
 
-      <!-- 預設全部收合之手風琴清單 -->
       <div class="space-y-2.5">
-        <!-- 項目 1：熱潮紅與盜汗 -->
         <div class="accordion-item bg-white rounded-2xl shadow-card border border-sakura-200/70 overflow-hidden">
           <button type="button" aria-expanded="false" class="accordion-trigger w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left focus:outline-none cursor-pointer">
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center flex-shrink-0 text-lg">🔥</span>
               <span class="font-bold text-base sm:text-lg text-ink-800">熱潮紅與盜汗</span>
             </div>
-            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="accordion-content">
             <div class="accordion-inner">
@@ -421,16 +329,13 @@
           </div>
         </div>
 
-        <!-- 項目 2：關節痠痛與僵硬 -->
         <div class="accordion-item bg-white rounded-2xl shadow-card border border-sakura-200/70 overflow-hidden">
           <button type="button" aria-expanded="false" class="accordion-trigger w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left focus:outline-none cursor-pointer">
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-xl bg-sakura-100 flex items-center justify-center flex-shrink-0 text-lg">🦴</span>
               <span class="font-bold text-base sm:text-lg text-ink-800">關節痠痛與僵硬</span>
             </div>
-            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="accordion-content">
             <div class="accordion-inner">
@@ -442,16 +347,13 @@
           </div>
         </div>
 
-        <!-- 項目 3：陰道乾燥與搔癢 -->
         <div class="accordion-item bg-white rounded-2xl shadow-card border border-sakura-200/70 overflow-hidden">
           <button type="button" aria-expanded="false" class="accordion-trigger w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left focus:outline-none cursor-pointer">
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-xl bg-sky-50 flex items-center justify-center flex-shrink-0 text-lg">💧</span>
               <span class="font-bold text-base sm:text-lg text-ink-800">陰道乾燥與搔癢</span>
             </div>
-            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+            <svg class="accordion-chevron w-5 h-5 text-rosebrand-400 transition-transform duration-200 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="accordion-content">
             <div class="accordion-inner">
@@ -465,23 +367,18 @@
       </div>
     </section>
 
-    <!-- ==================== 6. 區塊四：飲食與生活小撇步 (#lifestyle) ==================== -->
+    <!-- 區塊四：飲食與生活小撇步 -->
     <section id="lifestyle" class="space-y-4 p-1 -m-1 transition-all">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">
-          🥗
-        </span>
+        <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">🥗</span>
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-500">SECTION 04</span>
           <h2 class="text-xl font-bold text-ink-800">飲食與生活小撇步</h2>
         </div>
       </div>
 
-      <!-- 頂部醒目迷思破解橫幅 -->
       <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50/80 rounded-2xl p-4 sm:p-5 border-2 border-emerald-200 shadow-card flex items-start gap-3.5">
-        <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm mt-0.5">
-          ✅
-        </span>
+        <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm mt-0.5">✅</span>
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <h3 class="text-base sm:text-lg font-bold text-emerald-900">天然豆製品可以放心吃！</h3>
@@ -493,20 +390,15 @@
         </div>
       </div>
 
-      <!-- 下方 2x2 精簡生活卡片 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- 卡片 1：維持健康體重（內嵌精簡版 BMI 試算器） -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-sakura-100 flex items-center justify-center text-lg">⚖️</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sakura-100 text-rosebrand-700">BMI 18.5–24</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">維持健康體重</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            保持理想體重（BMI 18.5–24），有助減少體內脂肪組織合成雌激素，降低復發風險。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">保持理想體重（BMI 18.5–24），有助減少體內脂肪組織合成雌激素，降低復發風險。</p>
 
-          <!-- 精簡版 BMI 試算區（淡粉細虛線分隔） -->
           <div class="mt-1 pt-3 border-t border-dashed border-sakura-200 space-y-2.5">
             <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end">
               <div class="min-w-0 space-y-1">
@@ -520,15 +412,9 @@
                   class="w-full px-2.5 py-2 rounded-xl border border-sakura-200 bg-sakura-50/50 text-sm text-ink-800 placeholder:text-ink-500/60 focus:outline-none focus:ring-2 focus:ring-rosebrand-400 focus:bg-white transition-all" />
               </div>
               <button type="button" id="bmi-calc-btn"
-                class="px-3.5 py-2 rounded-xl bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-95 text-white font-bold text-sm shadow-sm transition-all whitespace-nowrap cursor-pointer">
-                試算
-              </button>
+                class="px-3.5 py-2 rounded-xl bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-95 text-white font-bold text-sm shadow-sm transition-all whitespace-nowrap cursor-pointer">試算</button>
             </div>
-
-            <!-- 輸入驗證提示（取代 alert） -->
             <p id="bmi-error" class="hidden text-xs font-semibold text-berry-700 bg-berry-50 border border-berry-100 rounded-xl px-3 py-2" role="alert"></p>
-
-            <!-- 精簡試算結果列 -->
             <div id="bmi-result-box" class="hidden rounded-xl px-3 py-2.5 border transition-all space-y-1" aria-live="polite">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div class="flex items-baseline gap-1.5">
@@ -537,69 +423,51 @@
                 </div>
                 <span id="bmi-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
               </div>
-              <p class="text-xs text-ink-700">
-                理想體重：<strong id="bmi-ideal-range" class="text-rosebrand-600"></strong>
-              </p>
+              <p class="text-xs text-ink-700">理想體重：<strong id="bmi-ideal-range" class="text-rosebrand-600"></strong></p>
             </div>
-
-            <!-- 極簡參考標準小字 -->
-            <p class="text-xs text-ink-500 leading-relaxed">
-              參考標準：過輕 &lt;18.5｜正常 18.5–24｜過重 24–27｜肥胖 ≥27
-            </p>
+            <p class="text-xs text-ink-500 leading-relaxed">參考標準：過輕 &lt;18.5｜正常 18.5–24｜過重 24–27｜肥胖 ≥27</p>
           </div>
         </article>
 
-        <!-- 卡片 2：補鈣與維生素 D -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-lg">🥛</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">強健骨本</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">補鈣與維生素 D</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            多攝取<strong>低脂乳品、小魚乾、黑芝麻、深綠蔬菜</strong>，並搭配適度日曬補充維生素 D。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">多攝取<strong>低脂乳品、小魚乾、黑芝麻、深綠蔬菜</strong>，並搭配適度日曬補充維生素 D。</p>
         </article>
 
-        <!-- 卡片 3：每週規律運動 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-lg">🏃‍♀️</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">護骨抗疲勞</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">每週規律運動</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            每週累積 <strong>150 分鐘有氧運動</strong>＋<strong>2 次肌力／負重訓練</strong>，強健骨骼並減輕疲倦與關節痛。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700">每週累積 <strong>150 分鐘有氧運動</strong>＋<strong>2 次肌力／負重訓練</strong>，強健骨骼並減輕疲倦與關節痛。</p>
         </article>
 
-        <!-- 卡片 4：戒菸與限酒 -->
         <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border border-sakura-200/70 flex flex-col gap-2">
           <div class="flex items-center justify-between">
             <span class="w-10 h-10 rounded-xl bg-berry-50 flex items-center justify-center text-lg">🚭</span>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-berry-100 text-berry-700">遠離風險</span>
           </div>
           <h3 class="text-base sm:text-lg font-bold text-ink-800">戒菸與限酒</h3>
-          <p class="text-sm sm:text-base text-ink-700">
-            <strong>酒精會增加復發風險</strong>，建議儘量避免飲酒並遠離菸害，維持均衡清淡飲食。
-          </p>
+          <p class="text-sm sm:text-base text-ink-700"><strong>酒精會增加復發風險</strong>，建議儘量避免飲酒並遠離菸害，維持均衡清淡飲食。</p>
         </article>
       </div>
     </section>
 
-    <!-- ==================== 7. 區塊五：定期追蹤 & 紅燈警訊 (#tracking，直接羅列無切換按鈕) ==================== -->
+    <!-- 區塊五：定期追蹤 & 紅燈警訊 -->
     <section id="tracking" class="space-y-4 p-1 -m-1 transition-all">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">
-          🩺
-        </span>
+        <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shadow-sm flex-shrink-0 text-xl">🩺</span>
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-500">SECTION 05</span>
           <h2 class="text-xl font-bold text-ink-800">定期追蹤 &amp; 紅燈警訊</h2>
         </div>
       </div>
 
-      <!-- 子卡片 1：建議定期檢查項目（柔和粉色／米色卡片） -->
       <div class="bg-[#FFF9FA] rounded-3xl p-5 sm:p-6 shadow-card border border-sakura-200 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-lg font-bold text-ink-800">📋 建議定期檢查項目</h3>
@@ -609,36 +477,25 @@
         <ul class="space-y-3.5">
           <li class="flex items-start gap-3">
             <span class="flex-shrink-0 w-6 h-6 rounded-full bg-sakura-100 text-rosebrand-600 flex items-center justify-center text-xs font-bold mt-0.5">1</span>
-            <p class="text-sm sm:text-base text-ink-700">
-              <strong class="text-ink-800">婦科超音波檢查（每年至少一次）：</strong>服用抗雌激素劑 <strong class="text-rosebrand-600">泰莫西芬（Tamoxifen）</strong> 者，定期監測子宮內膜厚度。
-            </p>
+            <p class="text-sm sm:text-base text-ink-700"><strong class="text-ink-800">婦科超音波檢查（每年至少一次）：</strong>服用抗雌激素劑 <strong class="text-rosebrand-600">泰莫西芬（Tamoxifen）</strong> 者，定期監測子宮內膜厚度。</p>
           </li>
           <li class="flex items-start gap-3">
             <span class="flex-shrink-0 w-6 h-6 rounded-full bg-sakura-100 text-rosebrand-600 flex items-center justify-center text-xs font-bold mt-0.5">2</span>
-            <p class="text-sm sm:text-base text-ink-700">
-              <strong class="text-ink-800">骨質密度檢查（DEXA）：</strong>使用芳香環酶抑制劑 <strong class="text-rosebrand-600">安美達（Arimidex）、復乳納（Femara）、諾曼癌素（Aromasin）</strong>，或停經針 <strong class="text-rosebrand-600">諾雷德（Zoladex）、柳菩林（Leuplin）</strong> 者，應定期追蹤骨質密度，必要時與醫師討論保骨藥物。
-            </p>
+            <p class="text-sm sm:text-base text-ink-700"><strong class="text-ink-800">骨質密度檢查（DEXA）：</strong>使用芳香環酶抑制劑 <strong class="text-rosebrand-600">安美達（Arimidex）、復乳納（Femara）、諾曼癌素（Aromasin）</strong>，或停經針 <strong class="text-rosebrand-600">諾雷德（Zoladex）、柳菩林（Leuplin）</strong> 者，應定期追蹤骨質密度，必要時與醫師討論保骨藥物。</p>
           </li>
           <li class="flex items-start gap-3">
             <span class="flex-shrink-0 w-6 h-6 rounded-full bg-sakura-100 text-rosebrand-600 flex items-center justify-center text-xs font-bold mt-0.5">3</span>
-            <p class="text-sm sm:text-base text-ink-700">
-              <strong class="text-ink-800">血脂與肝腎功能抽血追蹤：</strong>使用芳香環酶抑制劑 <strong class="text-rosebrand-600">安美達（Arimidex）、復乳納（Femara）、諾曼癌素（Aromasin）</strong> 或 <strong class="text-rosebrand-600">泰莫西芬（Tamoxifen）</strong> 期間，依醫囑定期抽血監測膽固醇與肝腎功能變化。
-            </p>
+            <p class="text-sm sm:text-base text-ink-700"><strong class="text-ink-800">血脂與肝腎功能抽血追蹤：</strong>使用芳香環酶抑制劑 <strong class="text-rosebrand-600">安美達（Arimidex）、復乳納（Femara）、諾曼癌素（Aromasin）</strong> 或 <strong class="text-rosebrand-600">泰莫西芬（Tamoxifen）</strong> 期間，依醫囑定期抽血監測膽固醇與肝腎功能變化。</p>
           </li>
         </ul>
       </div>
 
-      <!-- 子卡片 2：紅燈警訊（醒目淡紅底＋深紅邊框警告卡片） -->
       <div class="bg-berry-50 rounded-2xl p-5 sm:p-6 border-2 border-berry-600/30 border-l-[6px] border-l-berry-700 shadow-card space-y-4">
         <div class="flex items-start gap-3">
-          <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-berry-100 text-berry-700 flex items-center justify-center text-xl mt-0.5">
-            🚨
-          </span>
+          <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-berry-100 text-berry-700 flex items-center justify-center text-xl mt-0.5">🚨</span>
           <div>
             <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-berry-700 text-white mb-1">紅燈警訊</span>
-            <h3 class="text-lg font-bold text-berry-700 leading-snug">
-              出現請提早回診，勿等待下次門診
-            </h3>
+            <h3 class="text-lg font-bold text-berry-700 leading-snug">出現請提早回診，勿等待下次門診</h3>
           </div>
         </div>
 
@@ -659,7 +516,7 @@
       </div>
     </section>
 
-    <!-- ==================== 8. 頁尾溫馨支持資訊（Footer） ==================== -->
+    <!-- ==================== 頁尾溫馨支持資訊（三站完全統一） ==================== -->
     <footer class="pt-3 pb-4">
       <div class="bg-gradient-to-br from-sakura-100/90 via-white to-sakura-50 rounded-3xl p-6 border border-sakura-200/80 shadow-card text-center space-y-3.5">
         <p class="text-base sm:text-lg font-bold text-rosebrand-600 leading-relaxed">
@@ -669,15 +526,12 @@
           <span>聯絡電話：</span>
           <a href="tel:034941234"
             class="inline-flex items-center gap-1.5 bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-95 text-white font-bold px-3.5 py-1.5 rounded-full shadow-sm transition-all">
-            <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>03-494-1234</span>
+            <span>📞 03-494-1234</span>
           </a>
           <span>
             轉分機
-            <span class="inline-block bg-white px-2.5 py-0.5 rounded-lg border border-sakura-200 font-bold text-rosebrand-600 mx-0.5">4168</span>、
-            <span class="inline-block bg-white px-2.5 py-0.5 rounded-lg border border-sakura-200 font-bold text-rosebrand-600 mx-0.5">4166</span>
+            <span class="inline-block bg-white px-2.5 py-0.5 rounded-lg border border-sakura-200 font-bold text-rosebrand-600 mx-0.5">4166</span>（范個管師）、
+            <span class="inline-block bg-white px-2.5 py-0.5 rounded-lg border border-sakura-200 font-bold text-rosebrand-600 mx-0.5">4168</span>（游個管師）
           </span>
         </div>
         <div class="h-px bg-sakura-200/80 max-w-xs mx-auto"></div>
@@ -688,17 +542,14 @@
     </footer>
   </main>
 
-  <!-- ==================== 固定底部懸浮諮詢列（Fixed Bottom Bar） ==================== -->
+  <!-- ==================== 固定底部懸浮諮詢列 ==================== -->
   <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-sakura-200/80 shadow-sticky">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-      <!-- LINE 官方綠色諮詢按鈕 -->
       <a href="https://lin.ee/5dv21EJ" target="_blank" rel="noopener noreferrer"
         class="flex-1 flex items-center justify-center gap-2 bg-linegreen hover:bg-linegreenDark active:scale-[0.98] text-white font-bold py-3 px-4 rounded-2xl shadow-md transition-all"
         style="font-size: 16px;">
         <span>💬 LINE 線上諮詢個管師</span>
       </a>
-
-      <!-- 回到頂部按鈕 -->
       <button type="button" id="scroll-top-btn" aria-label="回到頂部"
         class="flex-shrink-0 px-3.5 h-12 rounded-2xl bg-sakura-100 hover:bg-sakura-200 active:scale-95 text-rosebrand-600 font-bold flex items-center justify-center gap-1 transition-all border border-sakura-200 cursor-pointer"
         style="font-size: 14px;">
@@ -707,12 +558,10 @@
     </div>
   </div>
 
-  <!-- ==================== 藥物詳情置中彈出視窗（Modal） ==================== -->
+  <!-- ==================== 藥物詳情置中彈出視窗 ==================== -->
   <div id="drug-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#2E1721]/55 backdrop-blur-[2px] p-4">
-
     <div class="modal-panel w-full max-w-lg bg-white rounded-3xl shadow-2xl max-h-[86vh] flex flex-col overflow-hidden border border-sakura-200/80">
-      <!-- Modal 頂部標題列 -->
       <div class="flex items-start justify-between gap-3 px-5 pt-5 pb-4 bg-gradient-to-r from-[#FFF0F4] to-[#FFF5F7] border-b border-sakura-100 flex-shrink-0">
         <div class="space-y-1.5 min-w-0">
           <span id="modal-badge" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sakura-100 text-rosebrand-600"></span>
@@ -720,392 +569,208 @@
           <p id="modal-drugs" class="text-sm text-ink-700 font-medium"></p>
         </div>
         <button type="button" id="modal-close-x" aria-label="關閉視窗"
-          class="flex-shrink-0 w-9 h-9 rounded-full bg-white hover:bg-sakura-100 text-ink-700 hover:text-rosebrand-600 border border-sakura-200 flex items-center justify-center transition-colors shadow-sm cursor-pointer font-bold">
-          ✕
-        </button>
+          class="flex-shrink-0 w-9 h-9 rounded-full bg-white hover:bg-sakura-100 text-ink-700 hover:text-rosebrand-600 border border-sakura-200 flex items-center justify-center transition-colors shadow-sm cursor-pointer font-bold">✕</button>
       </div>
 
-      <!-- Modal 可捲動內容區 -->
       <div class="px-5 py-4 overflow-y-auto space-y-4">
         <div class="bg-sakura-50 rounded-2xl p-4 border border-sakura-200/70 space-y-2.5">
-          <h4 class="text-sm font-bold text-rosebrand-600 flex items-center gap-1.5">
-            <span>🔍</span> 重點關注副作用
-          </h4>
+          <h4 class="text-sm font-bold text-rosebrand-600 flex items-center gap-1.5"><span>🔍</span> 重點關注副作用</h4>
           <ul id="modal-side-effects" class="space-y-2 text-sm sm:text-base text-ink-700"></ul>
         </div>
-
         <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200/70 space-y-2.5">
-          <h4 class="text-sm font-bold text-emerald-700 flex items-center gap-1.5">
-            <span>💚</span> 日常照護與追蹤建議
-          </h4>
+          <h4 class="text-sm font-bold text-emerald-700 flex items-center gap-1.5"><span>💚</span> 日常照護與追蹤建議</h4>
           <ul id="modal-care-tips" class="space-y-2 text-sm sm:text-base text-emerald-950"></ul>
         </div>
       </div>
 
-      <!-- Modal 底部關閉按鈕 -->
       <div class="px-5 py-4 bg-white border-t border-sakura-100 flex-shrink-0">
         <button type="button" id="modal-close-btn"
-          class="w-full py-3.5 px-4 rounded-2xl bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-[0.98] text-white font-bold text-base shadow-sm transition-all cursor-pointer">
-          我知道了
-        </button>
+          class="w-full py-3.5 px-4 rounded-2xl bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-[0.98] text-white font-bold text-base shadow-sm transition-all cursor-pointer">我知道了</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 互動功能 JavaScript ==================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      try {
-        /* -------------------------------------------------------
-         * 1. 字體大小即時切換（標準 / 加大 / 特大）
-         * ------------------------------------------------------- */
-        const fontButtons = document.querySelectorAll('.font-btn');
-        const setFontSize = (size) => {
-          const htmlEl = document.documentElement;
-          htmlEl.classList.remove('font-large', 'font-xlarge');
-          if (size === 'large') htmlEl.classList.add('font-large');
-          if (size === 'xlarge') htmlEl.classList.add('font-xlarge');
-
-          fontButtons.forEach((btn) => {
-            const isActive = btn.dataset.fontSize === size;
-            btn.classList.toggle('bg-rosebrand-500', isActive);
-            btn.classList.toggle('text-white', isActive);
-            btn.classList.toggle('shadow-sm', isActive);
-            btn.classList.toggle('text-rosebrand-700', !isActive);
-            btn.classList.toggle('hover:bg-sakura-100', !isActive);
-          });
-        };
-
+      const fontButtons = document.querySelectorAll('.font-btn');
+      const setFontSize = (size) => {
+        const htmlEl = document.documentElement;
+        htmlEl.classList.remove('font-large', 'font-xlarge');
+        if (size === 'large') htmlEl.classList.add('font-large');
+        if (size === 'xlarge') htmlEl.classList.add('font-xlarge');
         fontButtons.forEach((btn) => {
-          btn.addEventListener('click', () => setFontSize(btn.dataset.fontSize));
+          const isActive = btn.dataset.fontSize === size;
+          btn.classList.toggle('bg-rosebrand-500', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-rosebrand-700', !isActive);
+          btn.classList.toggle('hover:bg-sakura-100', !isActive);
         });
+      };
+      fontButtons.forEach((btn) => btn.addEventListener('click', () => setFontSize(btn.dataset.fontSize)));
 
-        /* -------------------------------------------------------
-         * 2. 頂部 5 大章節導覽列：精準扣除固定列高度捲動 + 柔和閃爍動畫
-         * ------------------------------------------------------- */
-        const stickyHeader = document.getElementById('sticky-header');
-        const navPills = document.querySelectorAll('.nav-pill');
-        const sections = ['safety', 'drugs', 'relief', 'lifestyle', 'tracking']
-          .map((id) => document.getElementById(id))
-          .filter(Boolean);
+      const stickyHeader = document.getElementById('sticky-header');
+      const navPills = document.querySelectorAll('.nav-pill');
+      const sections = ['safety', 'drugs', 'relief', 'lifestyle', 'tracking'].map((id) => document.getElementById(id)).filter(Boolean);
+      let isManualScrolling = false;
+      let manualScrollTimer = null;
 
-        let isManualScrolling = false;
-        let manualScrollTimer = null;
-
-        const setActivePill = (targetId) => {
-          navPills.forEach((pill) => {
-            const isMatch = pill.dataset.target === targetId;
-            pill.classList.toggle('bg-rosebrand-500', isMatch);
-            pill.classList.toggle('text-white', isMatch);
-            pill.classList.toggle('shadow-sm', isMatch);
-            pill.classList.toggle('bg-sakura-100', !isMatch);
-            pill.classList.toggle('text-rosebrand-700', !isMatch);
-            pill.classList.toggle('hover:bg-sakura-200', !isMatch);
-
-            if (isMatch && typeof pill.scrollIntoView === 'function') {
-              pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }
-          });
-        };
-
-        const triggerSectionPulse = (sectionEl) => {
-          if (!sectionEl) return;
-          sectionEl.classList.remove('section-highlight-pulse');
-          void sectionEl.offsetWidth; // 重新觸發動畫
-          sectionEl.classList.add('section-highlight-pulse');
-        };
-
+      const setActivePill = (targetId) => {
         navPills.forEach((pill) => {
-          pill.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = pill.dataset.target;
-            const targetEl = document.getElementById(targetId);
-            if (!targetEl) return;
-
-            isManualScrolling = true;
-            clearTimeout(manualScrollTimer);
-            setActivePill(targetId);
-            triggerSectionPulse(targetEl);
-
-            const headerHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 110;
-            const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight - 14;
-
-            window.scrollTo({
-              top: Math.max(0, targetY),
-              behavior: 'smooth',
-            });
-
-            manualScrollTimer = setTimeout(() => {
-              isManualScrolling = false;
-            }, 700);
-          });
+          const isMatch = pill.dataset.target === targetId;
+          pill.classList.toggle('bg-rosebrand-500', isMatch);
+          pill.classList.toggle('text-white', isMatch);
+          pill.classList.toggle('shadow-sm', isMatch);
+          pill.classList.toggle('bg-sakura-100', !isMatch);
+          pill.classList.toggle('text-rosebrand-700', !isMatch);
+          if (isMatch && typeof pill.scrollIntoView === 'function') {
+            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
         });
+      };
 
-        // 捲動時自動同步當前高亮章節
-        let scrollTicking = false;
-        const syncNavOnScroll = () => {
-          if (isManualScrolling) return;
-
+      navPills.forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = pill.dataset.target;
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+          isManualScrolling = true;
+          clearTimeout(manualScrollTimer);
+          setActivePill(targetId);
+          targetEl.classList.remove('section-highlight-pulse');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('section-highlight-pulse');
           const headerHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 110;
-          const scrollBottom = window.innerHeight + window.pageYOffset;
-          const docHeight = document.documentElement.scrollHeight;
-
-          if (docHeight - scrollBottom <= 40 && sections.length > 0) {
-            setActivePill(sections[sections.length - 1].id);
-            return;
-          }
-
-          let currentId = sections[0] ? sections[0].id : 'safety';
-          const threshold = headerHeight + 48;
-
-          sections.forEach((sec) => {
-            const rect = sec.getBoundingClientRect();
-            if (rect.top <= threshold) {
-              currentId = sec.id;
-            }
-          });
-          setActivePill(currentId);
-        };
-
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (!scrollTicking) {
-              window.requestAnimationFrame(() => {
-                syncNavOnScroll();
-                scrollTicking = false;
-              });
-              scrollTicking = true;
-            }
-          },
-          { passive: true }
-        );
-
-        /* -------------------------------------------------------
-         * 3. 三大類賀爾蒙藥物：置中彈出視窗（Modal）
-         * ------------------------------------------------------- */
-        const DRUG_DATA = {
-          serm: {
-            badge: '停經前／後皆可能使用',
-            title: '抗雌激素劑 (SERM)',
-            drugs: '代表藥物：泰莫西芬 (Tamoxifen)',
-            sideEffects: [
-              { text: '子宮內膜增厚（需定期婦科追蹤）', highlight: true },
-              { text: '熱潮紅、月經不規則、陰道分泌物增加', highlight: false },
-              { text: '極低機率血栓與白內障', highlight: false },
-            ],
-            careTips: [
-              '建議每年至少接受 1 次「婦科超音波檢查」，監測子宮內膜厚度。',
-              '停經前服藥期間及停藥後 2 個月內不可懷孕與哺乳，請採保險套等非荷爾蒙避孕。',
-              '若有視力模糊或不適，建議至眼科檢查。',
-            ],
-          },
-          ai: {
-            badge: '停經後使用',
-            title: '芳香環酶抑制劑 (AI)',
-            drugs: '代表藥物：安美達 (Arimidex)、復乳納 (Femara)、諾曼癌素 (Aromasin)',
-            sideEffects: [
-              { text: '關節與肌肉痠痛、僵硬', highlight: true },
-              { text: '骨質疏鬆（骨質流失風險增加）', highlight: true },
-              { text: '膽固醇升高、熱潮紅、疲倦', highlight: false },
-            ],
-            careTips: [
-              '每日補充鈣質與維生素 D，並維持理想體重。',
-              '規律進行有氧與阻力／肌力運動，有助強健骨骼並減輕關節痠痛。',
-              '依醫囑定期追蹤骨質密度 (DEXA) 與血脂變化。',
-            ],
-          },
-          gnrh: {
-            badge: '停經前搭配使用',
-            title: '停經針 (GnRH 類似物)',
-            drugs: '代表藥物：諾雷德 (Zoladex)、柳菩林 (Leuplin)',
-            sideEffects: [
-              { text: '停經症候群（熱潮紅、盜汗）', highlight: true },
-              { text: '頭痛、心悸', highlight: false },
-              { text: '長期使用需留意骨質密度變化', highlight: true },
-            ],
-            careTips: [
-              '採透氣棉麻與洋蔥式穿搭，減少咖啡因、酒精與辛辣食物刺激。',
-              '日常均衡補充鈣質與維生素 D，並依醫囑追蹤骨質密度。',
-              '若症狀影響睡眠或生活品質，可與醫師討論舒緩用藥。',
-            ],
-          },
-        };
-
-        const modal = document.getElementById('drug-modal');
-        const modalBadge = document.getElementById('modal-badge');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDrugs = document.getElementById('modal-drugs');
-        const modalSideEffects = document.getElementById('modal-side-effects');
-        const modalCareTips = document.getElementById('modal-care-tips');
-        const modalCloseX = document.getElementById('modal-close-x');
-        const modalCloseBtn = document.getElementById('modal-close-btn');
-        let lastFocusedEl = null;
-
-        const openDrugModal = (drugKey) => {
-          const data = DRUG_DATA[drugKey];
-          if (!data || !modal) return;
-
-          lastFocusedEl = document.activeElement;
-          modalBadge.textContent = data.badge;
-          modalTitle.textContent = data.title;
-          modalDrugs.textContent = data.drugs;
-
-          modalSideEffects.innerHTML = data.sideEffects
-            .map((item) => {
-              const cls = item.highlight ? 'font-bold text-rosebrand-600' : 'text-ink-700';
-              return `<li class="flex items-start gap-2"><span class="text-rosebrand-400 font-bold mt-0.5">•</span><span class="${cls}">${item.text}</span></li>`;
-            })
-            .join('');
-
-          modalCareTips.innerHTML = data.careTips
-            .map((tip) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold mt-0.5">✓</span><span>${tip}</span></li>`)
-            .join('');
-
-          modal.classList.add('is-open');
-          modal.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-          if (modalCloseX) modalCloseX.focus();
-        };
-
-        const closeDrugModal = () => {
-          if (!modal || !modal.classList.contains('is-open')) return;
-          modal.classList.remove('is-open');
-          modal.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-          if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-            lastFocusedEl.focus();
-          }
-        };
-
-        document.querySelectorAll('.drug-card-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openDrugModal(btn.dataset.drug));
+          window.scrollTo({ top: Math.max(0, targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight - 14), behavior: 'smooth' });
+          manualScrollTimer = setTimeout(() => { isManualScrolling = false; }, 700);
         });
+      });
 
-        if (modalCloseX) modalCloseX.addEventListener('click', closeDrugModal);
-        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeDrugModal);
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeDrugModal();
-          });
+      const DRUG_DATA = {
+        serm: {
+          badge: '停經前／後皆可能使用',
+          title: '抗雌激素劑 (SERM)',
+          drugs: '代表藥物：泰莫西芬 (Tamoxifen)',
+          sideEffects: [
+            { text: '子宮內膜增厚（需定期婦科追蹤）', highlight: true },
+            { text: '熱潮紅、月經不規則、陰道分泌物增加', highlight: false },
+            { text: '極低機率血栓與白內障', highlight: false },
+          ],
+          careTips: [
+            '建議每年至少接受 1 次「婦科超音波檢查」，監測子宮內膜厚度。',
+            '停經前服藥期間及停藥後 2 個月內不可懷孕與哺乳，請採保險套等非荷爾蒙避孕。',
+            '若有視力模糊或不適，建議至眼科檢查。',
+          ],
+        },
+        ai: {
+          badge: '停經後使用',
+          title: '芳香環酶抑制劑 (AI)',
+          drugs: '代表藥物：安美達 (Arimidex)、復乳納 (Femara)、諾曼癌素 (Aromasin)',
+          sideEffects: [
+            { text: '關節與肌肉痠痛、僵硬', highlight: true },
+            { text: '骨質疏鬆（骨質流失風險增加）', highlight: true },
+            { text: '膽固醇升高、熱潮紅、疲倦', highlight: false },
+          ],
+          careTips: [
+            '每日補充鈣質與維生素 D，並維持理想體重。',
+            '規律進行有氧與阻力／肌力運動，有助強健骨骼並減輕關節痠痛。',
+            '依醫囑定期追蹤骨質密度 (DEXA) 與血脂變化。',
+          ],
+        },
+        gnrh: {
+          badge: '停經前搭配使用',
+          title: '停經針 (GnRH 類似物)',
+          drugs: '代表藥物：諾雷德 (Zoladex)、柳菩林 (Leuplin)',
+          sideEffects: [
+            { text: '停經症候群（熱潮紅、盜汗）', highlight: true },
+            { text: '頭痛、心悸', highlight: false },
+            { text: '長期使用需留意骨質密度變化', highlight: true },
+          ],
+          careTips: [
+            '採透氣棉麻與洋蔥式穿搭，減少咖啡因、酒精與辛辣食物刺激。',
+            '日常均衡補充鈣質與維生素 D，並依醫囑追蹤骨質密度。',
+            '若症狀影響睡眠或生活品質，可與醫師討論舒緩用藥。',
+          ],
+        },
+      };
+
+      const modal = document.getElementById('drug-modal');
+      const openDrugModal = (key) => {
+        const data = DRUG_DATA[key];
+        if (!data || !modal) return;
+        document.getElementById('modal-badge').textContent = data.badge;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-drugs').textContent = data.drugs;
+        document.getElementById('modal-side-effects').innerHTML = data.sideEffects
+          .map((i) => `<li class="flex items-start gap-2"><span class="text-rosebrand-400 font-bold mt-0.5">•</span><span class="${i.highlight ? 'font-bold text-rosebrand-600' : 'text-ink-700'}">${i.text}</span></li>`)
+          .join('');
+        document.getElementById('modal-care-tips').innerHTML = data.careTips
+          .map((t) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold mt-0.5">✓</span><span>${t}</span></li>`)
+          .join('');
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeDrugModal = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('.drug-card-btn').forEach((btn) => btn.addEventListener('click', () => openDrugModal(btn.dataset.drug)));
+      document.getElementById('modal-close-x')?.addEventListener('click', closeDrugModal);
+      document.getElementById('modal-close-btn')?.addEventListener('click', closeDrugModal);
+      modal?.addEventListener('click', (e) => { if (e.target === modal) closeDrugModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrugModal(); });
+
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          if (!item) return;
+          const isOpen = item.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      document.getElementById('scroll-top-btn')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      const bmiHeightInput = document.getElementById('bmi-height');
+      const bmiWeightInput = document.getElementById('bmi-weight');
+      const bmiError = document.getElementById('bmi-error');
+      const bmiResultBox = document.getElementById('bmi-result-box');
+      const BMI_CATEGORIES = {
+        underweight: { label: '過輕', badgeCls: 'bg-sky-100 text-sky-800', boxCls: 'bg-sky-50/70 border-sky-200' },
+        normal: { label: '健康體位', badgeCls: 'bg-emerald-100 text-emerald-800', boxCls: 'bg-emerald-50/70 border-emerald-200' },
+        overweight: { label: '過重', badgeCls: 'bg-amber-100 text-amber-800', boxCls: 'bg-amber-50/70 border-amber-200' },
+        obese: { label: '肥胖', badgeCls: 'bg-rose-100 text-rosebrand-700', boxCls: 'bg-rose-50/80 border-rosebrand-300' },
+      };
+
+      const calculateBmi = () => {
+        const h = parseFloat(bmiHeightInput.value);
+        const w = parseFloat(bmiWeightInput.value);
+        if (Number.isNaN(h) || Number.isNaN(w) || h < 80 || h > 250 || w < 20 || w > 300) {
+          bmiError.textContent = '請輸入正確的身高（80～250）與體重（20～300）喔！';
+          bmiError.classList.remove('hidden');
+          bmiResultBox.classList.add('hidden');
+          return;
         }
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeDrugModal();
-        });
+        bmiError.classList.add('hidden');
+        const hm = h / 100;
+        const bmi = w / (hm * hm);
+        const catKey = bmi < 18.5 ? 'underweight' : bmi < 24 ? 'normal' : bmi < 27 ? 'overweight' : 'obese';
+        const cat = BMI_CATEGORIES[catKey];
+        document.getElementById('bmi-value').textContent = bmi.toFixed(1);
+        const badge = document.getElementById('bmi-status-badge');
+        badge.textContent = cat.label;
+        badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${cat.badgeCls}`;
+        document.getElementById('bmi-ideal-range').textContent = `${(18.5 * hm * hm).toFixed(1)}～${(24.0 * hm * hm).toFixed(1)} kg`;
+        bmiResultBox.className = `rounded-xl px-3 py-2.5 border transition-all space-y-1 ${cat.boxCls}`;
+      };
 
-        /* -------------------------------------------------------
-         * 4. 常見不適緩解：精簡手風琴（預設全部收合）
-         * ------------------------------------------------------- */
-        document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-          trigger.addEventListener('click', () => {
-            const item = trigger.closest('.accordion-item');
-            if (!item) return;
-            const isOpen = item.classList.toggle('is-open');
-            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          });
-        });
-
-        /* -------------------------------------------------------
-         * 5. 回到頂部按鈕
-         * ------------------------------------------------------- */
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        if (scrollTopBtn) {
-          scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        }
-
-        /* -------------------------------------------------------
-         * 6. 維持健康體重卡片內嵌：精簡版 BMI 即時試算
-         * ------------------------------------------------------- */
-        const bmiHeightInput = document.getElementById('bmi-height');
-        const bmiWeightInput = document.getElementById('bmi-weight');
-        const bmiCalcBtn = document.getElementById('bmi-calc-btn');
-        const bmiError = document.getElementById('bmi-error');
-        const bmiResultBox = document.getElementById('bmi-result-box');
-        const bmiValueEl = document.getElementById('bmi-value');
-        const bmiStatusBadge = document.getElementById('bmi-status-badge');
-        const bmiIdealRangeEl = document.getElementById('bmi-ideal-range');
-
-        const BMI_CATEGORIES = {
-          underweight: {
-            label: '過輕',
-            badgeCls: 'bg-sky-100 text-sky-800',
-            boxCls: 'bg-sky-50/70 border-sky-200',
-          },
-          normal: {
-            label: '健康體位',
-            badgeCls: 'bg-emerald-100 text-emerald-800',
-            boxCls: 'bg-emerald-50/70 border-emerald-200',
-          },
-          overweight: {
-            label: '過重',
-            badgeCls: 'bg-amber-100 text-amber-800',
-            boxCls: 'bg-amber-50/70 border-amber-200',
-          },
-          obese: {
-            label: '肥胖',
-            badgeCls: 'bg-rose-100 text-rosebrand-700',
-            boxCls: 'bg-rose-50/80 border-rosebrand-300',
-          },
-        };
-
-        const calculateBmi = () => {
-          if (!bmiHeightInput || !bmiWeightInput) return;
-
-          const heightCm = parseFloat(bmiHeightInput.value);
-          const weightKg = parseFloat(bmiWeightInput.value);
-
-          // 驗證輸入數值合理性
-          if (Number.isNaN(heightCm) || Number.isNaN(weightKg) || heightCm < 80 || heightCm > 250 || weightKg < 20 || weightKg > 300) {
-            if (bmiError) {
-              bmiError.textContent = '請輸入正確的身高（80～250）與體重（20～300）喔！';
-              bmiError.classList.remove('hidden');
-            }
-            if (bmiResultBox) bmiResultBox.classList.add('hidden');
-            return;
-          }
-
-          if (bmiError) bmiError.classList.add('hidden');
-
-          const heightM = heightCm / 100;
-          const bmi = weightKg / (heightM * heightM);
-          const bmiRounded = bmi.toFixed(1);
-          const minIdealWeight = (18.5 * heightM * heightM).toFixed(1);
-          const maxIdealWeight = (24.0 * heightM * heightM).toFixed(1);
-
-          let catKey = 'obese';
-          if (bmi < 18.5) catKey = 'underweight';
-          else if (bmi < 24) catKey = 'normal';
-          else if (bmi < 27) catKey = 'overweight';
-
-          const cat = BMI_CATEGORIES[catKey];
-
-          // 更新精簡結果列
-          if (bmiValueEl) bmiValueEl.textContent = bmiRounded;
-          if (bmiStatusBadge) {
-            bmiStatusBadge.textContent = cat.label;
-            bmiStatusBadge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${cat.badgeCls}`;
-          }
-          if (bmiIdealRangeEl) bmiIdealRangeEl.textContent = `${minIdealWeight}～${maxIdealWeight} kg`;
-          if (bmiResultBox) {
-            bmiResultBox.className = `rounded-xl px-3 py-2.5 border transition-all space-y-1 ${cat.boxCls}`;
-          }
-        };
-
-        if (bmiCalcBtn) bmiCalcBtn.addEventListener('click', calculateBmi);
-        [bmiHeightInput, bmiWeightInput].forEach((input) => {
-          if (!input) return;
-          input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              calculateBmi();
-            }
-          });
-        });
-      } catch (err) {
-        console.error('衛教網頁互動初始化發生錯誤:', err);
-      }
+      document.getElementById('bmi-calc-btn')?.addEventListener('click', calculateBmi);
+      [bmiHeightInput, bmiWeightInput].forEach((input) => input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); calculateBmi(); } }));
     });
   </script>
 </body>
